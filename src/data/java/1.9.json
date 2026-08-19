@@ -1,0 +1,222 @@
+{
+  "edition": "java",
+  "version": "1.9",
+  "mobs": [
+    {
+      "id": "bat",
+      "name": "Bat",
+      "category": "passive",
+      "image": "bat.gif"
+    },
+    {
+      "id": "blaze",
+      "name": "Blaze",
+      "category": "hostile",
+      "image": "blaze.png"
+    },
+    {
+      "id": "cave_spider",
+      "name": "Cave Spider",
+      "category": "hostile",
+      "image": "cave_spider.png"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "passive",
+      "image": "chicken.png"
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "category": "passive",
+      "image": "cow.png"
+    },
+    {
+      "id": "creeper",
+      "name": "Creeper",
+      "category": "hostile",
+      "image": "creeper.png"
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "category": "passive",
+      "image": "donkey.png"
+    },
+    {
+      "id": "elder_guardian",
+      "name": "Elder Guardian",
+      "category": "hostile",
+      "image": "elder_guardian.gif"
+    },
+    {
+      "id": "ender_dragon",
+      "name": "Ender Dragon",
+      "category": "boss",
+      "image": "ender_dragon.gif"
+    },
+    {
+      "id": "enderman",
+      "name": "Enderman",
+      "category": "neutral",
+      "image": "enderman.png"
+    },
+    {
+      "id": "endermite",
+      "name": "Endermite",
+      "category": "hostile",
+      "image": "endermite.webp"
+    },
+    {
+      "id": "ghast",
+      "name": "Ghast",
+      "category": "hostile",
+      "image": "ghast.gif"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "category": "hostile",
+      "image": "guardian.gif"
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "category": "passive",
+      "image": "horse.png"
+    },
+    {
+      "id": "iron_golem",
+      "name": "Iron Golem",
+      "category": "neutral",
+      "image": "iron_golem.png"
+    },
+    {
+      "id": "magma_cube",
+      "name": "Magma Cube",
+      "category": "hostile",
+      "image": "magma_cube.webp"
+    },
+    {
+      "id": "mooshroom",
+      "name": "Mooshroom",
+      "category": "passive",
+      "image": "mooshroom.png"
+    },
+    {
+      "id": "mule",
+      "name": "Mule",
+      "category": "passive",
+      "image": "mule.png"
+    },
+    {
+      "id": "ocelot",
+      "name": "Ocelot",
+      "category": "passive",
+      "image": "ocelot.png"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "category": "passive",
+      "image": "pig.png"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "category": "passive",
+      "image": "rabbit.png"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "category": "passive",
+      "image": "sheep.png"
+    },
+    {
+      "id": "shulker",
+      "name": "Shulker",
+      "category": "hostile",
+      "image": "shulker.png"
+    },
+    {
+      "id": "silverfish",
+      "name": "Silverfish",
+      "category": "hostile",
+      "image": "silverfish.webp"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "category": "hostile",
+      "image": "skeleton.png"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "category": "hostile",
+      "image": "slime.png"
+    },
+    {
+      "id": "snow_golem",
+      "name": "Snow Golem",
+      "category": "neutral",
+      "image": "snow_golem.png"
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "category": "hostile",
+      "image": "spider.png"
+    },
+    {
+      "id": "squid",
+      "name": "Squid",
+      "category": "passive",
+      "image": "squid.gif"
+    },
+    {
+      "id": "villager",
+      "name": "Villager",
+      "category": "passive",
+      "image": "villager.png"
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "category": "hostile",
+      "image": "witch.png"
+    },
+    {
+      "id": "wither",
+      "name": "Wither",
+      "category": "boss",
+      "image": "wither.png"
+    },
+    {
+      "id": "wither_skeleton",
+      "name": "Wither Skeleton",
+      "category": "hostile",
+      "image": "wither_skeleton.png"
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "category": "neutral",
+      "image": "wolf.png"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "category": "hostile",
+      "image": "zombie.png"
+    },
+    {
+      "id": "zombie_pigman",
+      "name": "Zombie Pigman",
+      "category": "neutral",
+      "image": "zombie_pigman.png"
+    }
+  ]
+}

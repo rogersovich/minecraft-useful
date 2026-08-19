@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-mc-green: #43B649;
+  --color-mc-green-light: #5CD862;
+  --color-mc-green-dark: #36A03D;
+  --color-mc-dark: #1E1E1E;
+  --color-mc-dirt: #8B6914;
+  --color-mc-stone: #8A8A8A;
+  --color-mc-light: #F7F3EB;
+  --color-mc-cream: #FAFAF7;
+  --color-mc-card: #FFFFFF;
+  --color-mc-border: #E8E5DD;
+  --color-mc-emerald: #2DD4A8;
+  --font-family-minecraft: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(180deg, #F5F3EE 0%, #FAFAF7 50%, #F0EDE6 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .slot-glow {
+    box-shadow:
+      0 0 20px rgba(67, 182, 73, 0.25),
+      0 0 40px rgba(67, 182, 73, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .card-surface {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      0 4px 12px rgba(0, 0, 0, 0.03);
+  }
+
+  .card-surface-elevated {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #43B649 0%, #5CD862 100%);
+    box-shadow:
+      0 2px 8px rgba(67, 182, 73, 0.3),
+      0 4px 16px rgba(67, 182, 73, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #5CD862 0%, #6FE876 100%);
+    box-shadow:
+      0 4px 12px rgba(67, 182, 73, 0.4),
+      0 8px 24px rgba(67, 182, 73, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #1E1E1E 0%, #2D2D2D 100%);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, #2D2D2D 0%, #3D3D3D 100%);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .select-modern {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238A8A8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l3 3 3-3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+
+  .slot-card {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F7F3EB 100%);
+    border: 2px solid #E8E5DD;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slot-card-done {
+    border-color: #43B649;
+    background: linear-gradient(145deg, #FFFFFF 0%, #EEFBE9 100%);
+    box-shadow:
+      0 0 0 3px rgba(67, 182, 73, 0.1),
+      0 2px 8px rgba(67, 182, 73, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .slot-card-done:hover {
+    border-color: #5CD862;
+    box-shadow:
+      0 0 0 3px rgba(67, 182, 73, 0.15),
+      0 4px 16px rgba(67, 182, 73, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-mc-stone);
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #6A6A6A;
+  }
+}

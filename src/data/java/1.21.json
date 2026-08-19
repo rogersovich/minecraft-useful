@@ -1,0 +1,468 @@
+{
+  "edition": "java",
+  "version": "1.21",
+  "mobs": [
+    {
+      "id": "allay",
+      "name": "Allay",
+      "category": "passive",
+      "image": "allay.gif"
+    },
+    {
+      "id": "armadillo",
+      "name": "Armadillo",
+      "category": "passive",
+      "image": "armadillo.png"
+    },
+    {
+      "id": "axolotl",
+      "name": "Axolotl",
+      "category": "passive",
+      "image": "axolotl.gif"
+    },
+    {
+      "id": "bat",
+      "name": "Bat",
+      "category": "passive",
+      "image": "bat.gif"
+    },
+    {
+      "id": "bee",
+      "name": "Bee",
+      "category": "neutral",
+      "image": "bee.gif"
+    },
+    {
+      "id": "blaze",
+      "name": "Blaze",
+      "category": "hostile",
+      "image": "blaze.png"
+    },
+    {
+      "id": "bogged",
+      "name": "Bogged",
+      "category": "hostile",
+      "image": "bogged.png"
+    },
+    {
+      "id": "breeze",
+      "name": "Breeze",
+      "category": "hostile",
+      "image": "breeze.webp"
+    },
+    {
+      "id": "camel",
+      "name": "Camel",
+      "category": "passive",
+      "image": "camel.gif"
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "category": "passive",
+      "image": "cat.png"
+    },
+    {
+      "id": "cave_spider",
+      "name": "Cave Spider",
+      "category": "hostile",
+      "image": "cave_spider.png"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "passive",
+      "image": "chicken.png"
+    },
+    {
+      "id": "cod",
+      "name": "Cod",
+      "category": "passive",
+      "image": "cod.gif"
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "category": "passive",
+      "image": "cow.png"
+    },
+    {
+      "id": "creeper",
+      "name": "Creeper",
+      "category": "hostile",
+      "image": "creeper.png"
+    },
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "category": "passive",
+      "image": "dolphin.gif"
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "category": "passive",
+      "image": "donkey.png"
+    },
+    {
+      "id": "drowned",
+      "name": "Drowned",
+      "category": "hostile",
+      "image": "drowned.png"
+    },
+    {
+      "id": "elder_guardian",
+      "name": "Elder Guardian",
+      "category": "hostile",
+      "image": "elder_guardian.gif"
+    },
+    {
+      "id": "ender_dragon",
+      "name": "Ender Dragon",
+      "category": "boss",
+      "image": "ender_dragon.gif"
+    },
+    {
+      "id": "enderman",
+      "name": "Enderman",
+      "category": "neutral",
+      "image": "enderman.png"
+    },
+    {
+      "id": "endermite",
+      "name": "Endermite",
+      "category": "hostile",
+      "image": "endermite.webp"
+    },
+    {
+      "id": "evoker",
+      "name": "Evoker",
+      "category": "hostile",
+      "image": "evoker.png"
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "category": "passive",
+      "image": "fox.png"
+    },
+    {
+      "id": "frog",
+      "name": "Frog",
+      "category": "passive",
+      "image": "frog.gif"
+    },
+    {
+      "id": "ghast",
+      "name": "Ghast",
+      "category": "hostile",
+      "image": "ghast.gif"
+    },
+    {
+      "id": "glow_squid",
+      "name": "Glow Squid",
+      "category": "passive",
+      "image": "glow_squid.gif"
+    },
+    {
+      "id": "goat",
+      "name": "Goat",
+      "category": "passive",
+      "image": "goat.png"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "category": "hostile",
+      "image": "guardian.gif"
+    },
+    {
+      "id": "hoglin",
+      "name": "Hoglin",
+      "category": "hostile",
+      "image": "hoglin.png"
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "category": "passive",
+      "image": "horse.png"
+    },
+    {
+      "id": "husk",
+      "name": "Husk",
+      "category": "hostile",
+      "image": "husk.png"
+    },
+    {
+      "id": "iron_golem",
+      "name": "Iron Golem",
+      "category": "neutral",
+      "image": "iron_golem.png"
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "category": "passive",
+      "image": "llama.png"
+    },
+    {
+      "id": "magma_cube",
+      "name": "Magma Cube",
+      "category": "hostile",
+      "image": "magma_cube.webp"
+    },
+    {
+      "id": "mooshroom",
+      "name": "Mooshroom",
+      "category": "passive",
+      "image": "mooshroom.png"
+    },
+    {
+      "id": "mule",
+      "name": "Mule",
+      "category": "passive",
+      "image": "mule.png"
+    },
+    {
+      "id": "ocelot",
+      "name": "Ocelot",
+      "category": "passive",
+      "image": "ocelot.png"
+    },
+    {
+      "id": "panda",
+      "name": "Panda",
+      "category": "passive",
+      "image": "panda.png"
+    },
+    {
+      "id": "parrot",
+      "name": "Parrot",
+      "category": "passive",
+      "image": "parrot.png"
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "category": "hostile",
+      "image": "phantom.gif"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "category": "passive",
+      "image": "pig.png"
+    },
+    {
+      "id": "piglin",
+      "name": "Piglin",
+      "category": "neutral",
+      "image": "piglin.png"
+    },
+    {
+      "id": "piglin_brute",
+      "name": "Piglin Brute",
+      "category": "hostile",
+      "image": "piglin_brute.png"
+    },
+    {
+      "id": "pillager",
+      "name": "Pillager",
+      "category": "hostile",
+      "image": "pillager.png"
+    },
+    {
+      "id": "polar_bear",
+      "name": "Polar Bear",
+      "category": "neutral",
+      "image": "polar_bear.png"
+    },
+    {
+      "id": "pufferfish",
+      "name": "Pufferfish",
+      "category": "passive",
+      "image": "pufferfish.gif"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "category": "passive",
+      "image": "rabbit.png"
+    },
+    {
+      "id": "ravager",
+      "name": "Ravager",
+      "category": "hostile",
+      "image": "ravager.png"
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "category": "passive",
+      "image": "salmon.gif"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "category": "passive",
+      "image": "sheep.png"
+    },
+    {
+      "id": "shulker",
+      "name": "Shulker",
+      "category": "hostile",
+      "image": "shulker.png"
+    },
+    {
+      "id": "silverfish",
+      "name": "Silverfish",
+      "category": "hostile",
+      "image": "silverfish.webp"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "category": "hostile",
+      "image": "skeleton.png"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "category": "hostile",
+      "image": "slime.png"
+    },
+    {
+      "id": "sniffer",
+      "name": "Sniffer",
+      "category": "passive",
+      "image": "sniffer.gif"
+    },
+    {
+      "id": "snow_golem",
+      "name": "Snow Golem",
+      "category": "neutral",
+      "image": "snow_golem.png"
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "category": "hostile",
+      "image": "spider.png"
+    },
+    {
+      "id": "squid",
+      "name": "Squid",
+      "category": "passive",
+      "image": "squid.gif"
+    },
+    {
+      "id": "stray",
+      "name": "Stray",
+      "category": "hostile",
+      "image": "stray.webp"
+    },
+    {
+      "id": "strider",
+      "name": "Strider",
+      "category": "passive",
+      "image": "strider.gif"
+    },
+    {
+      "id": "tadpole",
+      "name": "Tadpole",
+      "category": "passive",
+      "image": "tadpole.png"
+    },
+    {
+      "id": "tropical_fish",
+      "name": "Tropical Fish",
+      "category": "passive",
+      "image": "tropical_fish.webp"
+    },
+    {
+      "id": "turtle",
+      "name": "Turtle",
+      "category": "passive",
+      "image": "turtle.png"
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "category": "hostile",
+      "image": "vex.webp"
+    },
+    {
+      "id": "villager",
+      "name": "Villager",
+      "category": "passive",
+      "image": "villager.png"
+    },
+    {
+      "id": "vindicator",
+      "name": "Vindicator",
+      "category": "hostile",
+      "image": "vindicator.png"
+    },
+    {
+      "id": "wandering_trader",
+      "name": "Wandering Trader",
+      "category": "passive",
+      "image": "wandering_trader.png"
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "category": "hostile",
+      "image": "warden.gif"
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "category": "hostile",
+      "image": "witch.png"
+    },
+    {
+      "id": "wither",
+      "name": "Wither",
+      "category": "boss",
+      "image": "wither.png"
+    },
+    {
+      "id": "wither_skeleton",
+      "name": "Wither Skeleton",
+      "category": "hostile",
+      "image": "wither_skeleton.png"
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "category": "neutral",
+      "image": "wolf.png"
+    },
+    {
+      "id": "zoglin",
+      "name": "Zoglin",
+      "category": "hostile",
+      "image": "zoglin.png"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "category": "hostile",
+      "image": "zombie.png"
+    },
+    {
+      "id": "zombie_villager",
+      "name": "Zombie Villager",
+      "category": "hostile",
+      "image": "zombie_villager.png"
+    },
+    {
+      "id": "zombified_piglin",
+      "name": "Zombified Piglin",
+      "category": "neutral",
+      "image": "zombified_piglin.png"
+    }
+  ]
+}

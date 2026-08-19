@@ -1,0 +1,29 @@
+{
+  "id": "naturalist",
+  "name": "Naturalist",
+  "editions": ["java", "bedrock"],
+  "mobs": [
+    { "id": "mod_alligator", "name": "Alligator", "category": "hostile", "image": "alligator.webp", "mod": "naturalist" },
+    { "id": "mod_bass", "name": "Bass", "category": "passive", "image": "bass.webp", "mod": "naturalist" },
+    { "id": "mod_bear", "name": "Bear", "category": "neutral", "image": "bear.webp", "mod": "naturalist" },
+    { "id": "mod_boar", "name": "Boar", "category": "neutral", "image": "boar.webp", "mod": "naturalist" },
+    { "id": "mod_caterpillar", "name": "Caterpillar", "category": "passive", "image": "caterpillar.webp", "mod": "naturalist" },
+    { "id": "mod_catfish", "name": "Catfish", "category": "passive", "image": "catfish.webp", "mod": "naturalist" },
+    { "id": "mod_coral_snake", "name": "Coral Snake", "category": "hostile", "image": "coral_snake.webp", "mod": "naturalist" },
+    { "id": "mod_deer", "name": "Deer", "category": "passive", "image": "deer.webp", "mod": "naturalist" },
+    { "id": "mod_dragonfly", "name": "Dragonfly", "category": "passive", "image": "dragonfly.webp", "mod": "naturalist" },
+    { "id": "mod_duck", "name": "Duck", "category": "passive", "image": "duck.webp", "mod": "naturalist" },
+    { "id": "mod_elephant", "name": "Elephant", "category": "neutral", "image": "elephant.webp", "mod": "naturalist" },
+    { "id": "mod_firefly", "name": "Firefly", "category": "passive", "image": "firefly.webp", "mod": "naturalist" },
+    { "id": "mod_giraffe", "name": "Giraffe", "category": "passive", "image": "giraffe.webp", "mod": "naturalist" },
+    { "id": "mod_hippo", "name": "Hippo", "category": "neutral", "image": "hippo.webp", "mod": "naturalist" },
+    { "id": "mod_leopard_gecko", "name": "Leopard Gecko", "category": "passive", "image": "leopard_gecko.webp", "mod": "naturalist" },
+    { "id": "mod_lioness", "name": "Lioness", "category": "hostile", "image": "lioness.webp", "mod": "naturalist" },
+    { "id": "mod_rhino", "name": "Rhino", "category": "neutral", "image": "rhino.webp", "mod": "naturalist" },
+    { "id": "mod_snail", "name": "Snail", "category": "passive", "image": "snail.webp", "mod": "naturalist" },
+    { "id": "mod_sparrow", "name": "Sparrow", "category": "passive", "image": "sparrow.webp", "mod": "naturalist" },
+    { "id": "mod_tortoise", "name": "Tortoise", "category": "passive", "image": "tortoise.webp", "mod": "naturalist" },
+    { "id": "mod_vulture", "name": "Vulture", "category": "passive", "image": "vulture.webp", "mod": "naturalist" },
+    { "id": "mod_zebra", "name": "Zebra", "category": "passive", "image": "zebra.webp", "mod": "naturalist" }
+  ]
+}
