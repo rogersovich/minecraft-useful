@@ -75,7 +75,7 @@ export default function SlotMachine({
       className="slot-card rounded-2xl flex items-center justify-center w-[100px] h-[100px] sm:w-[110px] sm:h-[110px]"
     >
       <div className="flex flex-col items-center gap-1">
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-mc-light border border-mc-border flex items-center justify-center">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-mc-light dark:bg-white/10 border border-mc-border dark:border-white/10 flex items-center justify-center">
           <span className="text-2xl text-mc-stone/40 font-bold">?</span>
         </div>
         <span className="text-[10px] text-mc-stone/40 font-semibold">Empty</span>
@@ -129,7 +129,7 @@ export default function SlotMachine({
       )}
 
       {warning && (
-        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 border border-red-100">
+        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-100 dark:border-red-500/20">
           <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
           <p className="text-red-500 text-sm font-medium">{warning}</p>
         </div>

@@ -25,18 +25,16 @@ export default function ModToggle({ edition, activeMods, onModsChange }) {
             <button
               key={mod.id}
               onClick={() => toggle(mod.id)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border"
-              style={{
-                background: active ? 'rgba(67, 182, 73, 0.08)' : 'transparent',
-                borderColor: active ? 'rgba(67, 182, 73, 0.3)' : '#E8E5DD',
-                color: active ? '#43B649' : '#8A8A8A',
-              }}
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border ${
+                active
+                  ? 'border-mc-green/30 bg-mc-green/8 text-mc-green'
+                  : 'border-mc-border dark:border-white/10 text-mc-stone'
+              }`}
             >
               <span
-                className="relative flex h-4 w-7 rounded-full transition-colors duration-200"
-                style={{
-                  background: active ? '#43B649' : '#D4D4D4',
-                }}
+                className={`relative flex h-4 w-7 rounded-full transition-colors duration-200 ${
+                  active ? 'bg-mc-green' : 'bg-mc-stone/30 dark:bg-white/20'
+                }`}
               >
                 <span
                   className="absolute top-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-transform duration-200"

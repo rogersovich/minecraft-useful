@@ -11,7 +11,7 @@ function MobImage({ mob, size = 'md' }) {
 
   if (!mob) {
     return (
-      <div className={`${sizeClass} rounded-xl bg-mc-light border border-mc-border flex items-center justify-center`}>
+      <div className={`${sizeClass} rounded-xl bg-mc-light dark:bg-white/10 border border-mc-border dark:border-white/10 flex items-center justify-center`}>
         <span className="text-mc-stone/40 text-2xl font-bold">?</span>
       </div>
     )

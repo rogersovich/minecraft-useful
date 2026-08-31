@@ -25,10 +25,12 @@ export default function CategoryFilter({ activeCategories, onCategoriesChange })
             <button
               key={cat.value}
               onClick={() => toggle(cat.value)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border"
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border ${
+                active ? '' : 'border-mc-border dark:border-white/10'
+              }`}
               style={{
                 background: active ? cat.bg : 'transparent',
-                borderColor: active ? cat.color + '30' : '#E8E5DD',
+                borderColor: active ? cat.color + '30' : undefined,
                 color: active ? cat.color : '#8A8A8A',
                 opacity: active ? 1 : 0.6,
               }}
