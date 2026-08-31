@@ -25,5 +25,9 @@ export function useSlotMachine() {
     })
   }, [])
 
-  return { results, status, spin, finishSpin, swapMob }
+  const reorderMobs = useCallback((newOrder) => {
+    setResults(newOrder)
+  }, [])
+
+  return { results, status, spin, finishSpin, swapMob, reorderMobs }
 }

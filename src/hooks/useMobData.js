@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 
 const dataModules = {
   java: {
     '1.8': () => import('../data/java/1.8.json'),
     '1.9': () => import('../data/java/1.9.json'),
     '1.20': () => import('../data/java/1.20.json'),
+    '1.20.1': () => import('../data/java/1.20.1.json'),
     '1.21': () => import('../data/java/1.21.json'),
     latest: () => import('../data/java/latest.json'),
   },
@@ -15,15 +16,17 @@ const dataModules = {
 
 const modModules = {
   naturalist: () => import('../data/mods/naturalist.json'),
+  mutant_monsters: () => import('../data/mods/mutant_monsters.json'),
 }
 
 export const VERSION_OPTIONS = {
-  java: ['latest', '1.21', '1.20', '1.9', '1.8'],
+  java: ['latest', '1.21', '1.20.1', '1.20', '1.9', '1.8'],
   bedrock: ['latest'],
 }
 
 export const AVAILABLE_MODS = [
   { id: 'naturalist', name: 'Naturalist', editions: ['java', 'bedrock'] },
+  { id: 'mutant_monsters', name: 'Mutant Monsters', editions: ['java'] },
 ]
 
 export function useMobData(edition, version, activeMods = []) {
@@ -72,7 +75,7 @@ export function useMobData(edition, version, activeMods = []) {
     })
   }, [activeMods, edition])
 
-  const allMobs = [...baseMobs, ...modMobs]
+  const allMobs = useMemo(() => [...baseMobs, ...modMobs], [baseMobs, modMobs])
 
   const getFilteredMobs = useCallback(
     (activeCategories) => {

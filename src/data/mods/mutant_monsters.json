@@ -1,0 +1,14 @@
+{
+  "id": "mutant_monsters",
+  "name": "Mutant Monsters",
+  "editions": ["java"],
+  "mobs": [
+    { "id": "mod_mutant_zombie", "name": "Mutant Zombie", "category": "hostile", "image": "mutant_zombie.webp", "mod": "mutant_monsters" },
+    { "id": "mod_mutant_skeleton", "name": "Mutant Skeleton", "category": "hostile", "image": "mutant_skeleton.webp", "mod": "mutant_monsters" },
+    { "id": "mod_mutant_creeper", "name": "Mutant Creeper", "category": "hostile", "image": "mutant_creeper.webp", "mod": "mutant_monsters" },
+    { "id": "mod_mutant_enderman", "name": "Mutant Enderman", "category": "hostile", "image": "mutant_enderman.webp", "mod": "mutant_monsters" },
+    { "id": "mod_mutant_snow_golem", "name": "Mutant Snow Golem", "category": "neutral", "image": "mutant_snow_golem.webp", "mod": "mutant_monsters" },
+    { "id": "mod_spider_pig", "name": "Spider Pig", "category": "neutral", "image": "spider_pig.webp", "mod": "mutant_monsters" },
+    { "id": "mod_creeper_minion", "name": "Creeper Minion", "category": "passive", "image": "creeper_minion.webp", "mod": "mutant_monsters" }
+  ]
+}

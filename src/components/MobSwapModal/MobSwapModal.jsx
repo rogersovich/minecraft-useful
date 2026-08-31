@@ -39,22 +39,22 @@ export default function MobSwapModal({ isOpen, mobs, excludeIds, currentMob, onS
           <div className="absolute inset-0 bg-black/40 backdrop-blur-md" onClick={onClose} />
 
           <motion.div
-            className="relative bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden border border-white/50"
+            className="relative bg-white/95 dark:bg-[#1E1E1E]/95 backdrop-blur-xl rounded-3xl shadow-2xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden border border-white/50 dark:border-white/10"
             initial={{ scale: 0.95, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 10 }}
             transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           >
-            <div className="p-5 border-b border-mc-border/50">
+            <div className="p-5 border-b border-mc-border/50 dark:border-white/10">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   {currentMob?.image && (
-                    <div className="w-10 h-10 rounded-xl bg-mc-light border border-mc-border flex items-center justify-center overflow-hidden p-1">
+                    <div className="w-10 h-10 rounded-xl bg-mc-light dark:bg-white/10 border border-mc-border dark:border-white/10 flex items-center justify-center overflow-hidden p-1">
                       <img src={`/mobs/${currentMob.image}`} alt={currentMob.name} className="w-full h-full object-contain" />
                     </div>
                   )}
                   <div>
-                    <h2 className="text-lg font-bold text-mc-dark">Swap Mob</h2>
+                    <h2 className="text-lg font-bold text-mc-dark dark:text-white">Swap Mob</h2>
                     <p className="text-xs text-mc-stone mt-0.5">
                       Replacing <span className="font-semibold text-mc-green">{currentMob?.name}</span>
                     </p>
@@ -62,7 +62,7 @@ export default function MobSwapModal({ isOpen, mobs, excludeIds, currentMob, onS
                 </div>
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-xl bg-mc-light hover:bg-red-50 text-mc-stone hover:text-red-400 flex items-center justify-center transition-all cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-mc-light dark:bg-white/10 hover:bg-red-50 dark:hover:bg-red-500/20 text-mc-stone hover:text-red-400 flex items-center justify-center transition-all cursor-pointer"
                 >
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                     <path d="M1 1l12 12M13 1L1 13" />
@@ -80,7 +80,7 @@ export default function MobSwapModal({ isOpen, mobs, excludeIds, currentMob, onS
                   placeholder="Search mobs..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-mc-light border border-mc-border focus:border-mc-green focus:outline-none focus:ring-2 focus:ring-mc-green/10 text-sm font-medium text-mc-dark placeholder:text-mc-stone/50 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-mc-light dark:bg-white/5 border border-mc-border dark:border-white/10 focus:border-mc-green focus:outline-none focus:ring-2 focus:ring-mc-green/10 text-sm font-medium text-mc-dark dark:text-white placeholder:text-mc-stone/50 transition-all"
                 />
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function MobSwapModal({ isOpen, mobs, excludeIds, currentMob, onS
                       onClick={() => onSelect(mob)}
                       className="group flex flex-col items-center gap-1.5 p-3 rounded-2xl border border-transparent hover:border-mc-green/20 hover:bg-mc-green/5 transition-all cursor-pointer"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-mc-light border border-mc-border group-hover:border-mc-green/30 flex items-center justify-center overflow-hidden p-1 transition-all">
+                      <div className="w-12 h-12 rounded-xl bg-mc-light dark:bg-white/10 border border-mc-border dark:border-white/10 group-hover:border-mc-green/30 flex items-center justify-center overflow-hidden p-1 transition-all">
                         {mob.image ? (
                           <img
                             src={`/mobs/${mob.image}`}
@@ -106,12 +106,12 @@ export default function MobSwapModal({ isOpen, mobs, excludeIds, currentMob, onS
                             className="w-full h-full object-contain group-hover:scale-110 transition-transform"
                           />
                         ) : (
-                          <span className="text-mc-dark text-lg font-bold group-hover:text-mc-green transition-colors">
+                          <span className="text-mc-dark dark:text-white text-lg font-bold group-hover:text-mc-green transition-colors">
                             {mob.name.charAt(0)}
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] font-semibold text-mc-dark/70 group-hover:text-mc-dark text-center leading-tight transition-colors">
+                      <span className="text-[11px] font-semibold text-mc-dark/70 dark:text-white/70 group-hover:text-mc-dark dark:group-hover:text-white text-center leading-tight transition-colors">
                         {mob.name}
                       </span>
                     </button>

@@ -1,5 +1,45 @@
 import { useState, useCallback, useRef } from 'react'
+import { Reorder, useDragControls } from 'framer-motion'
 import SlotColumn from './SlotColumn'
+
+function DraggableSlot({ mob, spinKey, index, allMobs, onMobClick, handleColumnStopped }) {
+  const controls = useDragControls()
+
+  return (
+    <Reorder.Item
+      value={mob}
+      dragListener={false}
+      dragControls={controls}
+      whileDrag={{ scale: 1.08, zIndex: 50, boxShadow: '0 8px 32px rgba(67,182,73,0.25)' }}
+      className="rounded-2xl relative"
+    >
+      <div
+        className="absolute top-1 left-1/2 -translate-x-1/2 z-10 cursor-grab active:cursor-grabbing px-2 py-0.5 rounded-md bg-mc-stone/10 hover:bg-mc-green/15 transition-colors"
+        onPointerDown={(e) => controls.start(e)}
+        style={{ touchAction: 'none' }}
+      >
+        <svg width="12" height="6" viewBox="0 0 12 6" fill="none">
+          <circle cx="2" cy="1" r="1" fill="#8A8A8A" />
+          <circle cx="6" cy="1" r="1" fill="#8A8A8A" />
+          <circle cx="10" cy="1" r="1" fill="#8A8A8A" />
+          <circle cx="2" cy="5" r="1" fill="#8A8A8A" />
+          <circle cx="6" cy="5" r="1" fill="#8A8A8A" />
+          <circle cx="10" cy="5" r="1" fill="#8A8A8A" />
+        </svg>
+      </div>
+      <div onClick={() => onMobClick?.(index)} className="cursor-pointer">
+        <SlotColumn
+          key={`${spinKey}-${index}`}
+          allMobs={allMobs}
+          result={mob}
+          delay={index}
+          onStopped={handleColumnStopped}
+          isDone
+        />
+      </div>
+    </Reorder.Item>
+  )
+}
 
 export default function SlotMachine({
   allMobs,
@@ -9,6 +49,7 @@ export default function SlotMachine({
   onSpin,
   onSpinComplete,
   onMobClick,
+  onReorder,
   disabled,
   warning,
 }) {
@@ -28,45 +69,62 @@ export default function SlotMachine({
     }
   }, [mobCount, onSpinComplete])
 
-  const slots = Array.from({ length: mobCount }, (_, i) => ({
-    result: results[i] || null,
-    index: i,
-  }))
+  const idleSlots = Array.from({ length: mobCount }, (_, i) => (
+    <div
+      key={i}
+      className="slot-card rounded-2xl flex items-center justify-center w-[100px] h-[100px] sm:w-[110px] sm:h-[110px]"
+    >
+      <div className="flex flex-col items-center gap-1">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-mc-light border border-mc-border flex items-center justify-center">
+          <span className="text-2xl text-mc-stone/40 font-bold">?</span>
+        </div>
+        <span className="text-[10px] text-mc-stone/40 font-semibold">Empty</span>
+      </div>
+    </div>
+  ))
+
+  const spinningSlots = Array.from({ length: mobCount }, (_, i) => (
+    <div key={i}>
+      <SlotColumn
+        key={`${spinKey}-${i}`}
+        allMobs={allMobs}
+        result={results[i] || null}
+        delay={i}
+        onStopped={handleColumnStopped}
+      />
+    </div>
+  ))
 
   return (
     <div className="flex flex-col items-center gap-6 sm:gap-8">
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-        {slots.map((slot, i) => (
-          <div
-            key={i}
-            className="transition-transform duration-200"
-            onClick={() => status === 'done' && onMobClick?.(i)}
-          >
-            {status === 'idle' ? (
-              <div className="slot-card rounded-2xl flex items-center justify-center w-[100px] h-[100px] sm:w-[110px] sm:h-[110px]">
-                <div className="flex flex-col items-center gap-1">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-mc-light border border-mc-border flex items-center justify-center">
-                    <span className="text-2xl text-mc-stone/40 font-bold">?</span>
-                  </div>
-                  <span className="text-[10px] text-mc-stone/40 font-semibold">Empty</span>
-                </div>
-              </div>
-            ) : (
-              <SlotColumn
-                key={`${spinKey}-${i}`}
-                allMobs={allMobs}
-                result={slot.result}
-                delay={i}
-                onStopped={handleColumnStopped}
-              />
-            )}
-          </div>
-        ))}
-      </div>
+      {status === 'done' ? (
+        <Reorder.Group
+          axis="x"
+          values={results}
+          onReorder={onReorder}
+          className="flex flex-wrap justify-center gap-3 sm:gap-4 list-none p-0 m-0"
+        >
+          {results.map((mob, i) => (
+            <DraggableSlot
+              key={mob.id}
+              mob={mob}
+              spinKey={spinKey}
+              index={i}
+              allMobs={allMobs}
+              onMobClick={onMobClick}
+              handleColumnStopped={handleColumnStopped}
+            />
+          ))}
+        </Reorder.Group>
+      ) : (
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+          {status === 'idle' ? idleSlots : spinningSlots}
+        </div>
+      )}
 
       {status === 'done' && (
         <p className="text-xs text-mc-stone font-medium">
-          Click any mob to swap it
+          Drag to reorder · Click to swap
         </p>
       )}
 

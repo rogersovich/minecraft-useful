@@ -9,7 +9,7 @@ export default function VersionDropdown({ edition, version, onVersionChange }) {
       <select
         value={version}
         onChange={(e) => onVersionChange(e.target.value)}
-        className="select-modern px-4 py-2.5 rounded-xl border border-mc-border bg-white text-mc-dark text-sm font-semibold cursor-pointer focus:border-mc-green focus:outline-none focus:ring-2 focus:ring-mc-green/10 transition-all"
+        className="select-modern px-4 py-2.5 rounded-xl border border-mc-border dark:border-white/10 bg-white dark:bg-[#2A2A2A] text-mc-dark dark:text-white text-sm font-semibold cursor-pointer focus:border-mc-green focus:outline-none focus:ring-2 focus:ring-mc-green/10 transition-all"
       >
         {versions.map((v) => (
           <option key={v} value={v}>

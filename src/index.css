@@ -23,6 +23,14 @@
     -moz-osx-font-smoothing: grayscale;
     background: linear-gradient(180deg, #F5F3EE 0%, #FAFAF7 50%, #F0EDE6 100%);
     min-height: 100vh;
+    color: #1E1E1E;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body,
+  html.dark body {
+    background: linear-gradient(180deg, #121212 0%, #1a1a1a 50%, #0f0f0f 100%);
+    color: #E5E5E5;
   }
 }
 
@@ -43,6 +51,14 @@
       0 4px 12px rgba(0, 0, 0, 0.03);
   }
 
+  .dark .card-surface {
+    background: rgba(30, 30, 30, 0.85);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.2),
+      0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
   .card-surface-elevated {
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(24px);
@@ -50,6 +66,14 @@
     box-shadow:
       0 2px 8px rgba(0, 0, 0, 0.04),
       0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .card-surface-elevated {
+    background: rgba(26, 26, 26, 0.92);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.3),
+      0 8px 24px rgba(0, 0, 0, 0.2);
   }
 
   .btn-primary {
@@ -90,12 +114,23 @@
     transform: translateY(-1px);
   }
 
+  .dark .btn-secondary {
+    background: linear-gradient(135deg, #2D2D2D 0%, #3D3D3D 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
   .select-modern {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238A8A8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l3 3 3-3'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
     padding-right: 36px;
+  }
+
+  .dark .select-modern {
+    background-color: #2A2A2A;
+    border-color: #3A3A3A;
+    color: #E5E5E5;
   }
 
   .slot-card {
@@ -107,6 +142,14 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  .dark .slot-card {
+    background: linear-gradient(145deg, #2A2A2A 0%, #222222 100%);
+    border-color: #3A3A3A;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
   .slot-card-done {
     border-color: #43B649;
     background: linear-gradient(145deg, #FFFFFF 0%, #EEFBE9 100%);
@@ -116,6 +159,14 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
+  .dark .slot-card-done {
+    background: linear-gradient(145deg, #1A2E1A 0%, #1A2A18 100%);
+    box-shadow:
+      0 0 0 3px rgba(67, 182, 73, 0.15),
+      0 2px 8px rgba(67, 182, 73, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
   .slot-card-done:hover {
     border-color: #5CD862;
     box-shadow:
@@ -123,6 +174,13 @@
       0 4px 16px rgba(67, 182, 73, 0.18),
       inset 0 1px 0 rgba(255, 255, 255, 0.8);
     transform: translateY(-2px);
+  }
+
+  .dark .slot-card-done:hover {
+    box-shadow:
+      0 0 0 3px rgba(67, 182, 73, 0.25),
+      0 4px 16px rgba(67, 182, 73, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 }
 

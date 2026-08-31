@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react'
-import { useMobData, VERSION_OPTIONS } from './hooks/useMobData'
+import { useMobData, VERSION_OPTIONS, AVAILABLE_MODS } from './hooks/useMobData'
 import { useSlotMachine } from './hooks/useSlotMachine'
+import { useDarkMode } from './hooks/useDarkMode'
+import { useExcludedMobs } from './hooks/useExcludedMobs'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import EditionPicker from './components/Controls/EditionPicker'
@@ -10,22 +12,26 @@ import CategoryFilter from './components/Controls/CategoryFilter'
 import ModToggle from './components/Controls/ModToggle'
 import SlotMachine from './components/SlotMachine/SlotMachine'
 import MobSwapModal from './components/MobSwapModal/MobSwapModal'
+import MobBrowser from './components/MobBrowser/MobBrowser'
 import ShareButton from './components/ShareButton'
 
 const ALL_CATEGORIES = ['hostile', 'passive', 'neutral', 'boss']
 
 function App() {
+  const [dark, setDark] = useDarkMode()
   const [edition, setEdition] = useState('java')
   const [version, setVersion] = useState('latest')
   const [mobCount, setMobCount] = useState(6)
   const [activeCategories, setActiveCategories] = useState(ALL_CATEGORIES)
-  const [activeMods, setActiveMods] = useState([])
+  const [activeMods, setActiveMods] = useState(() => AVAILABLE_MODS.map((m) => m.id))
   const [swapTarget, setSwapTarget] = useState(null)
+  const [showBrowser, setShowBrowser] = useState(false)
 
   const slotAreaRef = useRef(null)
-  const { getFilteredMobs, loading } = useMobData(edition, version, activeMods)
-  const { results, status, spin, finishSpin, swapMob } = useSlotMachine()
-  const filteredMobs = getFilteredMobs(activeCategories)
+  const { allMobs, getFilteredMobs, loading } = useMobData(edition, version, activeMods)
+  const { results, status, spin, finishSpin, swapMob, reorderMobs } = useSlotMachine()
+  const { excludedIds, toggleExclude, isExcluded, clearExclusions } = useExcludedMobs()
+  const filteredMobs = getFilteredMobs(activeCategories).filter((m) => !excludedIds.includes(m.id))
 
   const notEnoughMobs = filteredMobs.length < mobCount
   const warning = notEnoughMobs
@@ -53,7 +59,7 @@ function App() {
 
   return (
     <div className="min-h-screen font-minecraft flex flex-col">
-      <Header />
+      <Header dark={dark} onToggleDark={() => setDark(!dark)} />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-6 sm:py-10 flex flex-col gap-5">
         <div className="card-surface rounded-2xl sm:rounded-3xl p-4 sm:p-6">
@@ -66,16 +72,35 @@ function App() {
             <CategoryFilter activeCategories={activeCategories} onCategoriesChange={setActiveCategories} />
             <ModToggle edition={edition} activeMods={activeMods} onModsChange={setActiveMods} />
           </div>
+
+          <div className="mt-4 pt-4 border-t border-mc-border/50 dark:border-white/5">
+            <button
+              onClick={() => setShowBrowser(true)}
+              className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-mc-stone hover:text-mc-green bg-mc-light/50 dark:bg-white/5 hover:bg-mc-green/5 border border-mc-border/50 dark:border-white/5 hover:border-mc-green/20 transition-all cursor-pointer"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <rect x="1" y="1" width="6" height="6" rx="1" />
+                <rect x="9" y="1" width="6" height="6" rx="1" />
+                <rect x="1" y="9" width="6" height="6" rx="1" />
+                <rect x="9" y="9" width="6" height="6" rx="1" />
+              </svg>
+              Browse All Mobs
+              <span className="text-xs opacity-60">({allMobs.length})</span>
+              {excludedIds.length > 0 && (
+                <span className="text-[10px] text-red-400 font-semibold">-{excludedIds.length}</span>
+              )}
+            </button>
+          </div>
         </div>
 
         <div ref={slotAreaRef} className="card-surface-elevated rounded-2xl sm:rounded-3xl p-5 sm:p-8">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-mc-border" />
+            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-r from-transparent to-mc-border dark:to-white/10" />
             <span className="text-xs font-semibold text-mc-stone uppercase tracking-wider">
               {edition === 'java' ? 'Java' : 'Bedrock'} · {version === 'latest' ? 'Latest' : `v${version}`}
               {activeMods.length > 0 && ' + Mods'}
             </span>
-            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-l from-transparent to-mc-border" />
+            <div className="h-px flex-1 max-w-[60px] bg-gradient-to-l from-transparent to-mc-border dark:to-white/10" />
           </div>
           <SlotMachine
             allMobs={filteredMobs}
@@ -85,6 +110,7 @@ function App() {
             onSpin={handleSpin}
             onSpinComplete={finishSpin}
             onMobClick={handleMobClick}
+            onReorder={reorderMobs}
             disabled={notEnoughMobs || loading}
             warning={warning}
           />
@@ -106,6 +132,15 @@ function App() {
         currentMob={swapTarget !== null ? results[swapTarget] : null}
         onSelect={handleSwap}
         onClose={() => setSwapTarget(null)}
+      />
+
+      <MobBrowser
+        isOpen={showBrowser}
+        allMobs={allMobs}
+        excludedIds={excludedIds}
+        onToggleExclude={toggleExclude}
+        onClearExclusions={clearExclusions}
+        onClose={() => setShowBrowser(false)}
       />
     </div>
   )
